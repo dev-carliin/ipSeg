@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -7,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useForm } from "react-hook-form";
+import Link from "next/link";
 
 type FormData = {
   name: string;
@@ -30,7 +30,7 @@ const ContactSection = () => {
       `Mensagem: ${data.message}`,
     ].join("\n");
 
-    const whatsappUrl = `https://wa.me/5544988338492?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/5544988435752?text=${encodeURIComponent(message)}`;
 
     window.location.assign(whatsappUrl);
   };
@@ -127,7 +127,14 @@ const ContactSection = () => {
               <Phone className="w-6 h-6 text-red-600 mt-1" />
               <div>
                 <h3 className="font-semibold mb-1 text-white">Telefone</h3>
-                <p className="text-gray-400">(44) 988435752</p>
+                <Link
+                  href="https://wa.me/5544988435752"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  (44) 988435752
+                </Link>
               </div>
             </div>
 

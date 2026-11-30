@@ -74,7 +74,7 @@ const HeroSection = () => {
             asChild
             className="bg-red-600 hover:bg-red-700"
           >
-            <a href="https://wa.me/5544988338492?text=Olá,%20gostaria%20de%20solicitar%20um%20orçamento">
+            <a href="https://wa.me/5544988435752?text=Olá,%20gostaria%20de%20solicitar%20um%20orçamento">
               Solicite um Orçamento
             </a>
           </Button>
