@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X, Shield } from 'lucide-react';
+import { Menu, X} from 'lucide-react';
 import { Button } from './ui/button';
 import Logo from './Logo';
 
@@ -31,7 +31,7 @@ const Header = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className={`fixed w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60' : 'bg-transparent'
+        isScrolled ? 'bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60' : 'bg-transparent'
       }`}
     >
       <div className="container mx-auto px-4">

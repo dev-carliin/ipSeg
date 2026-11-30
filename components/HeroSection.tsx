@@ -1,23 +1,24 @@
+
 "use client";
 
-import { motion } from 'framer-motion';
-import { Button } from './ui/button';
-import { useEffect, useState } from 'react';
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { Button } from "./ui/button";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
+  type CarouselApi,
 } from "@/components/ui/carousel";
-// Adjust the import based on your project structure
 
 const images = [
-   "/cameraBaner.svg",
+  "/cameraBaner.svg",
   "/cercaBaner.svg",
   "/portaoBaner.svg",
 ];
 
 const HeroSection = () => {
-  const [api, setApi] = useState<any>();
+  const [api, setApi] = useState<CarouselApi | undefined>();
 
   useEffect(() => {
     if (!api) return;
@@ -32,7 +33,11 @@ const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center">
       <div className="absolute inset-0 z-0">
-        <Carousel className="w-full h-full" opts={{ loop: true }} setApi={setApi}>
+        <Carousel
+          className="w-full h-full"
+          opts={{ loop: true }}
+          setApi={setApi}
+        >
           <CarouselContent>
             {images.map((image, index) => (
               <CarouselItem key={index}>
@@ -58,9 +63,12 @@ const HeroSection = () => {
           <h1 className="text-5xl md:text-6xl font-bold mb-6">
             Protegendo o que é mais importante para você
           </h1>
+
           <p className="text-xl md:text-2xl mb-8">
-            Soluções inteligentes em segurança eletrônica para sua casa ou empresa.
+            Soluções inteligentes em segurança eletrônica para sua casa ou
+            empresa.
           </p>
+
           <Button
             size="lg"
             asChild

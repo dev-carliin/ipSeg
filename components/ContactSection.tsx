@@ -1,11 +1,12 @@
+
 "use client";
 
-import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { useForm } from 'react-hook-form';
+import { motion } from "framer-motion";
+import { Phone, Mail, MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { useForm } from "react-hook-form";
 
 type FormData = {
   name: string;
@@ -15,11 +16,23 @@ type FormData = {
 };
 
 const ContactSection = () => {
-  const { register, handleSubmit, formState: { errors } } = useForm<FormData>();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormData>();
 
   const onSubmit = (data: FormData) => {
-    const message = `Nome: ${data.name}%0AEmail: ${data.email}%0ATelefone: ${data.phone}%0AMensagem: ${data.message}`;
-    window.location.href = `https://wa.me/5544988338492?text=${message}`;
+    const message = [
+      `Nome: ${data.name}`,
+      `Email: ${data.email}`,
+      `Telefone: ${data.phone}`,
+      `Mensagem: ${data.message}`,
+    ].join("\n");
+
+    const whatsappUrl = `https://wa.me/5544988338492?text=${encodeURIComponent(message)}`;
+
+    window.location.assign(whatsappUrl);
   };
 
   return (
@@ -32,9 +45,12 @@ const ContactSection = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <h2 className="text-4xl font-bold mb-6 text-white">Entre em Contato</h2>
+          <h2 className="text-4xl font-bold mb-6 text-white">
+            Entre em Contato
+          </h2>
           <p className="text-lg text-gray-400 max-w-2xl mx-auto">
-            Estamos prontos para atender suas necessidades em segurança eletrônica.
+            Estamos prontos para atender suas necessidades em segurança
+            eletrônica.
           </p>
         </motion.div>
 
@@ -49,34 +65,52 @@ const ContactSection = () => {
               <div>
                 <Input
                   placeholder="Nome"
-                  {...register('name', { required: true })}
-                  className={`bg-gray-900 border-gray-800 text-white placeholder:text-gray-500 ${errors.name ? 'border-red-500' : ''}`}
+                  {...register("name", { required: true })}
+                  className={`bg-gray-900 border-gray-800 text-white placeholder:text-gray-500 ${
+                    errors.name ? "border-red-500" : ""
+                  }`}
                 />
               </div>
+
               <div>
                 <Input
                   placeholder="Email"
                   type="email"
-                  {...register('email', { required: true, pattern: /^\S+@\S+$/i })}
-                  className={`bg-gray-900 border-gray-800 text-white placeholder:text-gray-500 ${errors.email ? 'border-red-500' : ''}`}
+                  {...register("email", {
+                    required: true,
+                    pattern: /^\S+@\S+$/i,
+                  })}
+                  className={`bg-gray-900 border-gray-800 text-white placeholder:text-gray-500 ${
+                    errors.email ? "border-red-500" : ""
+                  }`}
                 />
               </div>
+
               <div>
                 <Input
                   placeholder="Telefone"
-                  {...register('phone', { required: true })}
-                  className={`bg-gray-900 border-gray-800 text-white placeholder:text-gray-500 ${errors.phone ? 'border-red-500' : ''}`}
+                  {...register("phone", { required: true })}
+                  className={`bg-gray-900 border-gray-800 text-white placeholder:text-gray-500 ${
+                    errors.phone ? "border-red-500" : ""
+                  }`}
                 />
               </div>
+
               <div>
                 <Textarea
                   placeholder="Mensagem"
-                  {...register('message', { required: true })}
-                  className={`bg-gray-900 border-gray-800 text-white placeholder:text-gray-500 ${errors.message ? 'border-red-500' : ''}`}
+                  {...register("message", { required: true })}
+                  className={`bg-gray-900 border-gray-800 text-white placeholder:text-gray-500 ${
+                    errors.message ? "border-red-500" : ""
+                  }`}
                   rows={4}
                 />
               </div>
-              <Button type="submit" className="w-full bg-red-600 hover:bg-red-700">
+
+              <Button
+                type="submit"
+                className="w-full bg-red-600 hover:bg-red-700"
+              >
                 Enviar Mensagem
               </Button>
             </form>
@@ -110,7 +144,8 @@ const ContactSection = () => {
               <div>
                 <h3 className="font-semibold mb-1 text-white">Endereço</h3>
                 <p className="text-gray-400">
-                  Av. São Francisco, 841 - Jd California<br />
+                  Av. São Francisco, 841 - Jd California
+                  <br />
                   Sarandi - PR
                 </p>
               </div>
@@ -118,13 +153,14 @@ const ContactSection = () => {
 
             <div className="w-full h-64 mt-8 rounded-lg overflow-hidden">
               <iframe
-                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3660.395264757495!2d-51.88829242388717!3d-23.446202757372955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ecda8365dd3e39%3A0xb684d3ee3aa6f2e6!2sAv.%20S%C3%A3o%20Francisco%2C%20841%20-%20Jardim%20California%2C%20Sarandi%20-%20PR%2C%2087112-505!5e0!3m2!1spt-BR!2sbr!4v1750182339740!5m2!1spt-BR!2sbr" 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3660.395264757495!2d-51.88829242388717!3d-23.446202757372955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ecda8365dd3e39%3A0xb684d3ee3aa6f2e6!2sAv.%20S%C3%A3o%20Francisco%2C%20841%20-%20Jardim%20California%2C%20Sarandi%20-%20PR%2C%2087112-505!5e0!3m2!1spt-BR!2sbr!4v1750182339740!5m2!1spt-BR!2sbr"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
+                title="Localização da IPSEG"
               />
             </div>
           </motion.div>
